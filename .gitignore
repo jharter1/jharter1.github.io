@@ -22,3 +22,6 @@ vendor/
 # Ruby/rbenv
 .bundle/
 .ruby-gemset
+
+# Python
+__pycache__/
