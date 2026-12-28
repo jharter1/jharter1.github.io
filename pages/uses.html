@@ -3,30 +3,88 @@ layout: default
 title: Uses
 hero: true
 permalink: /pages/uses/
-description: "Jack Harter's daily setup — MacBook Pro, Fish shell, Vim, Tmux, Terraform, Nomad, Proxmox homelab, and more."
+description: "Jack Harter's daily setup — Fish, Tmux, Vim, Claude Code, and a GitOps homelab on Talos Kubernetes and ArgoCD."
 ---
 
 <section aria-labelledby="uses-heading">
   <h2 id="uses-heading" class="sr-only">My Setup</h2>
 
   <div class="card fade-in-section card-hidden">
-    <h2><i class="fas fa-laptop"></i> Hardware</h2>
+    <h2>Hardware</h2>
     <ul class="uses-list">
-      <li><strong>The Tekdeck Professional</strong> — primary development machine</li>
+      <li><strong>13" MacBook, Silver</strong> — primary development machine</li>
       <li>
-        <strong>Proxmox VE Cluster</strong> — homelab running a 9-node HashiCorp
-        Nomad cluster (3 servers, 6 clients) for self-hosted services and
-        infrastructure experimentation
+        <strong>2013 Mac Pro on Proxmox VE</strong> — the homelab's workhorse;
+        hosts the Kubernetes worker VM that runs many a workload
       </li>
       <li>
-        <strong>NFS Storage</strong> — shared persistent storage across all
-        homelab nodes
+        <strong>Lenovo ThinkCentre mini PCs</strong> — bare-metal Talos nodes
+        holding the control plane and etcd
       </li>
     </ul>
   </div>
 
   <div class="card fade-in-section card-hidden">
-    <h2><i class="fas fa-terminal"></i> Terminal &amp; Shell</h2>
+    <h2>Homelab Platform</h2>
+    <ul class="uses-list">
+      <li>
+        <strong>Talos Linux</strong> — immutable, API-managed Kubernetes OS; no
+        SSH, and machine config lives in git
+      </li>
+      <li>
+        <strong>ArgoCD</strong> — GitOps for everything; a merge to
+        <code>main</code> is the deployment
+      </li>
+      <li>
+        <strong>Cilium</strong> — CNI, replacing flannel
+      </li>
+      <li>
+        <strong>Traefik + MetalLB</strong> — ingress and LAN load balancer IPs,
+        with a wildcard cert from cert-manager
+      </li>
+      <li>
+        <strong>Longhorn, Garage and Velero</strong> — block storage, S3 and
+        backups
+      </li>
+      <li>
+        <strong>Kyverno</strong> — policy that keeps workloads where they
+        belong
+      </li>
+    </ul>
+  </div>
+
+  <div class="card fade-in-section card-hidden">
+    <h2>Code &amp; CI</h2>
+    <ul class="uses-list">
+      <li>
+        <strong>Forgejo</strong> — self-hosted git for my homelab
+      </li>
+      <li>
+        <strong>Woodpecker CI</strong> — pre-merge gates (kubeconform, gitleaks,
+        Kyverno tests, live dry-runs) plus Terraform apply on merge
+      </li>
+      <li>
+        <strong>Harbor</strong> — container registry and pull-through cache
+      </li>
+      <li>
+        <strong>Renovate</strong> — dependency updates that merge themselves
+        once the gates pass
+      </li>
+      <li>
+        <strong>GitHub Actions &amp; GitLab CI</strong> — for public projects
+        like
+        <a
+          href="https://github.com/jharter1/path-filter"
+          target="_blank"
+          rel="noopener noreferrer"
+          >path-filter</a
+        >
+      </li>
+    </ul>
+  </div>
+
+  <div class="card fade-in-section card-hidden">
+    <h2>Terminal &amp; Shell</h2>
     <ul class="uses-list">
       <li>
         <strong>Fish Shell</strong> — friendly interactive shell with great
@@ -52,9 +110,15 @@ description: "Jack Harter's daily setup — MacBook Pro, Fish shell, Vim, Tmux, 
           >configs repo</a
         >
       </li>
+    </ul>
+  </div>
+
+  <div class="card fade-in-section card-hidden">
+    <h2>Editor &amp; IDE</h2>
+    <ul class="uses-list">
       <li>
-        <strong>Vim</strong> — primary editor for anything in the terminal;
-        check out my config in my
+        <strong>Vim</strong> — config files, quick edits, and anything SSH'd
+        into a remote machine; config in my
         <a
           href="https://github.com/jharter1/configs"
           target="_blank"
@@ -62,53 +126,38 @@ description: "Jack Harter's daily setup — MacBook Pro, Fish shell, Vim, Tmux, 
           >configs repo</a
         >
       </li>
-    </ul>
-  </div>
-
-  <div class="card fade-in-section card-hidden">
-    <h2><i class="fas fa-code"></i> Editor &amp; IDE</h2>
-    <ul class="uses-list">
       <li>
-        <strong>VS Code</strong> — for larger projects, pair programming, and
+        <strong>Zed</strong> — larger projects, pair programming, and
         anything that benefits from a GUI debugger
       </li>
       <li>
-        <strong>Vim</strong> — for config files, quick edits, and anything SSH'd
-        into a remote machine
+        <strong>Claude Code</strong> — AI pair for infrastructure work in the
+        terminal
       </li>
     </ul>
   </div>
 
   <div class="card fade-in-section card-hidden">
-    <h2><i class="fas fa-cloud"></i> Infrastructure &amp; DevOps</h2>
+    <h2>Infrastructure &amp; DevOps</h2>
     <ul class="uses-list">
       <li>
-        <strong>Terraform</strong> — infrastructure as code for everything from
-        homelab VMs to cloud resources
+        <strong>Terraform</strong> — infrastructure as code, from homelab DNS
+        and Vault config to cloud resources
       </li>
       <li>
-        <strong>Ansible</strong> — configuration management and idempotent
-        provisioning
+        <strong>Helm &amp; Kustomize</strong> — packaging and composing
+        Kubernetes manifests
       </li>
       <li>
-        <strong>Packer</strong> — automated VM template builds baked with all
-        dependencies pre-installed
+        <strong>Vault + External Secrets</strong> — secrets management; nothing
+        sensitive ever lands in git
+      </li>
+      <li>
+        <strong>Ansible &amp; Packer</strong> — configuration management and VM
+        image builds
       </li>
       <li>
         <strong>Docker</strong> — containerizing workloads locally and in CI
-        pipelines
-      </li>
-      <li>
-        <strong>Nomad</strong> — lightweight container orchestration running the
-        homelab; less overhead than Kubernetes at home scale
-      </li>
-      <li>
-        <strong>Consul</strong> — service discovery and health checking across
-        the homelab cluster
-      </li>
-      <li>
-        <strong>Vault</strong> — secrets management integrated with Nomad
-        workloads
       </li>
       <li>
         <strong>Tailscale</strong> — zero-config VPN for secure remote access to
@@ -119,36 +168,39 @@ description: "Jack Harter's daily setup — MacBook Pro, Fish shell, Vim, Tmux, 
   </div>
 
   <div class="card fade-in-section card-hidden">
-    <h2><i class="fas fa-chart-line"></i> Observability</h2>
+    <h2>Observability</h2>
     <ul class="uses-list">
       <li>
-        <strong>Prometheus</strong> — metrics collection across all homelab
-        nodes and services
+        <strong>Prometheus + Thanos</strong> — metrics via kube-prometheus-stack,
+        with Thanos for long-term retention
       </li>
       <li>
         <strong>Grafana</strong> — dashboards for everything; homelab, cloud
         spend, system health
       </li>
       <li>
-        <strong>Loki + Grafana Alloy</strong> — log aggregation and shipping
-        from all nodes into a central Grafana view
+        <strong>Loki</strong> — log aggregation from every node into the same
+        Grafana view
       </li>
       <li>
-        <strong>Traefik</strong> — reverse proxy with automatic routing via
-        Consul Catalog — new services just appear
+        <strong>OpenCost &amp; Goldilocks</strong> — what things cost and how
+        big they should be
+      </li>
+      <li>
+        <strong>Uptime Kuma</strong> — is it up?
       </li>
     </ul>
   </div>
 
   <div class="card fade-in-section card-hidden">
-    <h2><i class="fas fa-book"></i> Productivity &amp; Notes</h2>
+    <h2>Productivity &amp; Notes</h2>
     <ul class="uses-list">
       <li>
         <strong>Obsidian</strong> — personal knowledge base and note-taking;
         local-first with git sync
       </li>
       <li>
-        <strong>GitHub</strong> — version control for everything, including
+        <strong>GitHub</strong> — public home for my projects,
         <a
           href="https://github.com/jharter1/configs"
           target="_blank"
@@ -160,7 +212,7 @@ description: "Jack Harter's daily setup — MacBook Pro, Fish shell, Vim, Tmux, 
   </div>
 
   <div class="card fade-in-section card-hidden">
-    <h2><i class="fas fa-cloud-upload-alt"></i> Cloud Providers</h2>
+    <h2>Cloud Providers</h2>
     <ul class="uses-list">
       <li>
         <strong>AWS</strong> — primary cloud; EC2, S3, Route 53, GovCloud, and
@@ -186,32 +238,3 @@ description: "Jack Harter's daily setup — MacBook Pro, Fish shell, Vim, Tmux, 
     </ul>
   </div>
 </section>
-
-<style>
-  .uses-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
-  }
-  .uses-list li {
-    padding-left: var(--spacing-md);
-    position: relative;
-    line-height: 1.6;
-  }
-  .uses-list li::before {
-    content: "→";
-    position: absolute;
-    left: 0;
-    color: var(--accent-color);
-  }
-  .uses-list a {
-    color: var(--accent-color);
-    text-decoration: none;
-  }
-  .uses-list a:hover {
-    text-decoration: underline;
-  }
-</style>

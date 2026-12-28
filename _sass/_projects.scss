@@ -285,3 +285,16 @@
 .projects-grid > :last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
+
+/* Small label next to a project title, e.g. "retired" */
+.project-status {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 1px 6px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: 0.65em;
+  font-weight: 500;
+  vertical-align: middle;
+  color: var(--muted-text-color);
+}

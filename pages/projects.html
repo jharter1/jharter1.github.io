@@ -3,20 +3,233 @@ layout: default
 title: Projects
 hero: true
 permalink: /pages/projects/
-description: "Projects by Jack Harter — infrastructure automation, ArgoCD on GKE, HashiCorp homelab on Proxmox, Kubernetes, and more."
+description: "Projects by Jack Harter — a GitOps Kubernetes homelab on Talos and ArgoCD, path-filter for CI, ArgoCD on GKE, and more."
 ---
 
 <section aria-labelledby="projects-heading">
   <h2 id="projects-heading" class="sr-only">My Projects</h2>
   <div class="projects-grid">
+    <!-- Project Card: Talos + ArgoCD homelab -->
+    <div class="project-card fade-in-section card-hidden">
+      <h3>GitOps Homelab on Talos + ArgoCD</h3>
+      <p class="project-description">
+        A Kubernetes homelab on Talos Linux where Git is the only way in: a
+        merge to <code>main</code> is the deployment, and ArgoCD syncs it. Nine
+        pre-merge gates on self-hosted Woodpecker CI check every change before
+        it reaches the platform and the self-hosted apps running on it.
+      </p>
+      <div class="tech-stack">
+        <span class="tech-badge"><i class="fas fa-dharmachakra"></i> Kubernetes</span>
+        <span class="tech-badge"><i class="fas fa-shield-alt"></i> Talos</span>
+        <span class="tech-badge"><i class="fas fa-code-branch"></i> ArgoCD</span>
+        <span class="tech-badge"><i class="fas fa-network-wired"></i> Cilium</span>
+        <span class="tech-badge"><i class="fas fa-key"></i> Vault</span>
+        <span class="tech-badge"><i class="fas fa-cube"></i> Terraform</span>
+      </div>
+
+      <button
+        class="case-study-toggle"
+        aria-expanded="false"
+        aria-controls="case-study-talos"
+      >
+        <i class="fas fa-chevron-down"></i> View Case Study
+      </button>
+
+      <div class="case-study-content" id="case-study-talos" hidden>
+        <div class="case-study-section">
+          <h4><i class="fas fa-exclamation-circle"></i> Problem Statement</h4>
+          <p>
+            My Nomad homelab proved that a lab could be rebuilt from code, but
+            changes still came in through more than one door. For the next
+            generation I wanted it run like a production platform: Git as the
+            single source of truth, every change reviewed by automated gates,
+            and no state that only exists because someone typed a command.
+          </p>
+        </div>
+
+        <div class="case-study-section">
+          <h4><i class="fas fa-lightbulb"></i> Approach & Strategy</h4>
+          <p>
+            Talos Linux provides an immutable, API-managed OS for every node.
+            ArgoCD runs an app-of-apps from one root Application, with automated
+            prune and self-heal. Configuration is split in two: one tree says
+            <em>what</em> to deploy and the other says <em>how</em>, so runtime
+            config never lives in an Application CRD. Everything is hosted on
+            self-hosted Forgejo.
+          </p>
+        </div>
+
+        <div class="case-study-section">
+          <h4><i class="fas fa-cogs"></i> Technical Decisions</h4>
+          <ul>
+            <li>
+              <strong>Talos + talhelper:</strong> machine config for every node
+              rendered from one <code>talconfig.yaml</code>
+            </li>
+            <li>
+              <strong>Woodpecker CI gates:</strong> kubeconform, yamllint,
+              gitleaks, Kyverno tests, a server-side dry-run against the live
+              API, and more, all required by branch protection
+            </li>
+            <li>
+              <strong>Terraform on merge:</strong> DNS, KMS, Tailscale, Vault,
+              Forgejo and Harbor config are planned on PRs and applied by CI
+            </li>
+            <li>
+              <strong>Vault + External Secrets:</strong> secrets never go in
+              git
+            </li>
+            <li>
+              <strong>Kyverno:</strong> policies inject scheduling rules so
+              charts can't accidentally land on control-plane nodes
+            </li>
+            <li>
+              <strong>Renovate automerge:</strong> safe because branch
+              protection requires the gates to pass
+            </li>
+            <li>
+              <strong>Cilium:</strong> replaced flannel as the CNI
+            </li>
+          </ul>
+        </div>
+
+        <div class="case-study-section">
+          <h4><i class="fas fa-code"></i> Implementation Details</h4>
+          <p>
+            The platform layer covers Traefik, MetalLB, cert-manager, Longhorn,
+            Garage (S3), Velero, CloudNativePG, kube-prometheus-stack, Thanos
+            and Loki. Self-hosted developer tooling (Forgejo, Woodpecker, Harbor
+            and Renovate) runs on the same cluster, alongside a set of
+            self-hosted apps.
+          </p>
+        </div>
+
+        <div class="case-study-section">
+          <h4><i class="fas fa-chart-line"></i> Results & Impact</h4>
+          <ul>
+            <li>
+              <strong>One way in:</strong> every change goes through a PR and
+              the CI gates
+            </li>
+            <li>
+              <strong>Dependency updates</strong> merge themselves when the
+              gates pass
+            </li>
+            <li>
+              <strong>Recoverable:</strong> the cluster bootstraps from one
+              <code>kubectl apply</code> of the root Application
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Project Card: path-filter -->
+    <div class="project-card fade-in-section card-hidden">
+      <h3>path-filter</h3>
+      <p class="project-description">
+        A Python CLI that decides which CI jobs need to run, based on the files
+        a commit or merge request changed. Named glob filters go in as YAML, and
+        a dotenv file comes out that GitHub Actions, GitLab CI or a shell
+        script can read.
+      </p>
+      <div class="tech-stack">
+        <span class="tech-badge"><i class="fab fa-python"></i> Python</span>
+        <span class="tech-badge"><i class="fab fa-github"></i> GitHub Actions</span>
+        <span class="tech-badge"><i class="fab fa-gitlab"></i> GitLab CI</span>
+        <span class="tech-badge"><i class="fas fa-code-branch"></i> CI/CD</span>
+      </div>
+
+      <button
+        class="case-study-toggle"
+        aria-expanded="false"
+        aria-controls="case-study-path-filter"
+      >
+        <i class="fas fa-chevron-down"></i> View Case Study
+      </button>
+
+      <div class="case-study-content" id="case-study-path-filter" hidden>
+        <div class="case-study-section">
+          <h4><i class="fas fa-exclamation-circle"></i> Problem Statement</h4>
+          <p>
+            Running every job on every change wastes CI time, but GitHub's
+            popular paths-filter action only works inside GitHub Actions. I
+            wanted the same idea as a portable tool that any pipeline, or a
+            plain shell script, can use.
+          </p>
+        </div>
+
+        <div class="case-study-section">
+          <h4><i class="fas fa-code"></i> Implementation Details</h4>
+          <ul>
+            <li>
+              Changed paths come from arguments or <code>--files-from</code>,
+              so it works with any <code>git diff</code>
+            </li>
+            <li>
+              The output is written atomically and only on success, so a later
+              job never reads a partial or stale result
+            </li>
+            <li>
+              Distinct exit codes separate bad config from usage errors, and an
+              empty change list is valid ("nothing changed")
+            </li>
+          </ul>
+        </div>
+
+        <div class="case-study-section">
+          <h4><i class="fas fa-chart-line"></i> Results & Impact</h4>
+          <p>
+            It gated a two-module Kotlin/Gradle demo in real pipelines on both
+            GitHub Actions and GitLab.com, across nine scenarios: docs-only
+            changes, test-only changes, a version catalog bump, a deliberately
+            failing test, and merges. Every run built, tested or skipped exactly
+            what the filters said.
+          </p>
+        </div>
+
+        <div class="case-study-section">
+          <h4><i class="fas fa-graduation-cap"></i> Lessons Learned</h4>
+          <ul>
+            <li>
+              A failed <code>git diff</code> in a pipe looks like "nothing
+              changed" and the job passes, so write the list to a file or use
+              <code>pipefail</code>
+            </li>
+            <li>Test CI tooling in real CI, not just unit tests</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-links">
+        <a
+          href="https://github.com/jharter1/path-filter"
+          class="project-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fab fa-github"></i> View on GitHub
+        </a>
+        <a
+          href="https://github.com/jharter1/path-filter-demo"
+          class="project-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fas fa-flask"></i> Demo project
+        </a>
+      </div>
+    </div>
+
     <!-- Project Card: HashiCorp Homelab -->
     <div class="project-card fade-in-section card-hidden">
-      <h3>HashiCorp Homelab on Proxmox</h3>
+      <h3>HashiCorp Homelab on Proxmox <span class="project-status">retired</span></h3>
       <p class="project-description">
-        Production-ready infrastructure-as-code solution for deploying a full
-        container orchestration platform on Proxmox VE. Combines Packer,
-        Terraform, Ansible, Nomad, Consul, Vault, Traefik, and a complete
-        observability stack into a reproducible homelab environment.
+        The previous generation of my homelab, replaced in 2026 by the Talos
+        cluster above. An infrastructure-as-code platform on Proxmox VE that
+        combined Packer, Terraform, Ansible, Nomad, Consul, Vault, Traefik and a
+        full observability stack into a reproducible environment.
       </p>
       <div class="tech-stack">
         <span class="tech-badge"><i class="fas fa-cube"></i> Terraform</span>
@@ -544,70 +757,17 @@ description: "Projects by Jack Harter — infrastructure automation, ArgoCD on G
       </div>
     </div>
 
-    <!-- Project Card 4 -->
-    <div class="project-card fade-in-section card-hidden">
-      <h3>BeamMeUp</h3>
-      <p class="project-description">
-        Fun bash script that uses Vagrant and VirtualBox to instantly create and
-        SSH into a fresh Ubuntu Xenial VM. Quick and easy virtualized
-        development environment on demand.
-      </p>
-      <div class="tech-stack">
-        <span class="tech-badge"><i class="fas fa-terminal"></i> Bash</span>
-        <span class="tech-badge"><i class="fas fa-cube"></i> Vagrant</span>
-        <span class="tech-badge"><i class="fas fa-server"></i> VirtualBox</span>
-        <span class="tech-badge"><i class="fab fa-ubuntu"></i> Ubuntu</span>
-      </div>
-      <div class="project-links">
-        <a
-          href="https://github.com/jharter1/BeamMeUp"
-          class="project-link"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <i class="fab fa-github"></i> View on GitHub
-        </a>
-      </div>
-    </div>
-
-    <!-- Project Card 5 -->
-    <div class="project-card fade-in-section card-hidden">
-      <h3>GitHub Actions Workflows</h3>
-      <p class="project-description">
-        Complex workflow tests and callable workflow demonstrations. Explores
-        advanced GitHub Actions patterns including reusable workflows and
-        complex automation scenarios.
-      </p>
-      <div class="tech-stack">
-        <span class="tech-badge"
-          ><i class="fab fa-github"></i> GitHub Actions</span
-        >
-        <span class="tech-badge"><i class="fas fa-code-branch"></i> CI/CD</span>
-        <span class="tech-badge"><i class="fas fa-file-code"></i> YAML</span>
-        <span class="tech-badge"><i class="fas fa-cogs"></i> Automation</span>
-      </div>
-      <div class="project-links">
-        <a
-          href="https://github.com/jharter1/call_me_sometime"
-          class="project-link"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <i class="fab fa-github"></i> View on GitHub
-        </a>
-      </div>
-    </div>
-
     <!-- Project Card 6 -->
     <div class="project-card fade-in-section card-hidden">
       <h3>Personal Portfolio Website</h3>
       <p class="project-description">
-        Designed and developed this responsive portfolio website with dark/light
-        theme support, accessibility features, and animated hero section.
+        This site: a Jekyll build with light and dark themes, typed headlines,
+        and a pixel-art hero generated from an ASCII map. Redesigned in December
+        2026, with layouts checked by Playwright at desktop and phone sizes.
       </p>
       <div class="tech-stack">
-        <span class="tech-badge"><i class="fab fa-html5"></i> HTML5</span>
-        <span class="tech-badge"><i class="fab fa-css3-alt"></i> CSS3</span>
+        <span class="tech-badge"><i class="fas fa-flask"></i> Jekyll</span>
+        <span class="tech-badge"><i class="fab fa-sass"></i> Sass</span>
         <span class="tech-badge"><i class="fab fa-js"></i> JavaScript</span>
         <span class="tech-badge"
           ><i class="fab fa-github"></i> GitHub Pages</span
@@ -653,8 +813,12 @@ description: "Projects by Jack Harter — infrastructure automation, ArgoCD on G
               performance and control
             </li>
             <li>
-              <strong>CSS Custom Properties:</strong> Dynamic theming without
-              preprocessors
+              <strong>CSS Custom Properties + Sass partials:</strong> every
+              color lives in one tokens file, so a theme change is a few lines
+            </li>
+            <li>
+              <strong>Pixel art as code:</strong> the hero scene is an ASCII
+              map rendered to an SVG whose colors follow the theme
             </li>
             <li>
               <strong>GitHub Pages:</strong> Free, reliable hosting with
@@ -674,8 +838,9 @@ description: "Projects by Jack Harter — infrastructure automation, ArgoCD on G
         <div class="case-study-section">
           <h4><i class="fas fa-code"></i> Implementation Details</h4>
           <p>
-            The site features an animated typewriter effect in the hero section,
-            smooth fade-in animations for content, and a comprehensive
+            The site features an animated typewriter effect next to a pixel-art
+            homelab scene with blinking LEDs, smooth fade-in animations for
+            content, and a comprehensive
             dark/light theme system with system preference detection. All
             interactive elements include proper ARIA labels and keyboard
             navigation support. The hamburger menu provides mobile-friendly
