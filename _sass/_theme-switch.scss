@@ -1,0 +1,83 @@
+/* ===== Theme Switcher ===== */
+.theme-switcher .switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 30px;
+}
+
+.theme-switcher input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--card-background-color);
+  border: 2px solid var(--text-color);
+  transition: var(--transition-fast);
+  border-radius: 30px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  top: 3px;
+  background-color: var(--text-color);
+  transition: var(--transition-fast);
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(28px);
+  background-color: white;
+}
+
+.theme-icon {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 2;
+  font-size: 12px;
+  color: var(--moon-color);
+  transition: all var(--transition-fast);
+}
+
+/* When toggled, move icon to left side and change to sun */
+input:checked ~ .theme-icon {
+  left: 8px;
+  right: auto;
+  color: var(--sun-color);
+}
+
+input:checked ~ .theme-icon i::before {
+  content: "\f185"; /* FontAwesome sun icon unicode */
+}
+
+
+.theme-switcher {
+  margin-right: 20px;
+  transition: all 0.3s ease;
+}
+
+.theme-switcher .switch {
+  transition: all 0.3s ease;
+}
+
+

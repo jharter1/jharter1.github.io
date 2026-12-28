@@ -24,7 +24,7 @@ description: "DevOps and Linux Engineer based in Chicago. Portfolio showcasing i
         I specialize in DevOps engineering, Linux administration, and building
         tough CI/CD pipelines. I help automate testing and make deployment more
         bearable. If your deployments make you want to smash your
-        keyboard,please
+        keyboard, please
         <a href="{{ '/pages/contact/' | relative_url }}">get in touch</a>.
       </p>
     </div>
@@ -32,10 +32,22 @@ description: "DevOps and Linux Engineer based in Chicago. Portfolio showcasing i
     <!-- Row 2 -->
     <div id="projects-card" class="card fade-in-section card-hidden">
       <h2>Projects</h2>
+      <ul class="featured-projects">
+        <li>
+          <strong>HashiCorp homelab on Proxmox</strong>
+          <span>9-node Nomad cluster built with Packer, Terraform, Ansible, Consul and Vault.</span>
+        </li>
+        <li>
+          <strong>ArgoCD on GKE, on a budget</strong>
+          <span>GitOps on Google Kubernetes Engine, tuned for minimal cloud spend.</span>
+        </li>
+        <li>
+          <strong>Kubernetes on Vagrant</strong>
+          <span>A local "little borg tribunal" for learning cluster fundamentals.</span>
+        </li>
+      </ul>
       <p>
-        Check out my latest work including infrastructure automation, monitoring
-        solutions, and open-source contributions.
-        <a href="{{ '/pages/projects/' | relative_url }}">View all projects</a>.
+        <a href="{{ '/pages/projects/' | relative_url }}">View all projects &rarr;</a>
       </p>
     </div>
     <div id="stack-card" class="card fade-in-section card-hidden">
@@ -87,12 +99,10 @@ description: "DevOps and Linux Engineer based in Chicago. Portfolio showcasing i
       <p>
         Interested in collaborating or have questions about DevOps, GitOps, or
         Infrastructure as Code?
-        <a href="{{ '/pages/contact/' | relative_url }}">Get in touch</a> or
-        find me on
-        <a href="https://www.linkedin.com/in/{{ site.social.linkedin }}"
-          >LinkedIn</a
-        >.
+        <a href="{{ '/pages/contact/' | relative_url }}">Get in touch</a>, or
+        find me around the internet:
       </p>
+      {% include link-list.html %}
     </div>
 
     <!-- Podcast — full width -->

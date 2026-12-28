@@ -1,0 +1,85 @@
+.card,
+.project-card {
+  background-color: var(--card-background-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: var(--spacing-md);
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before,
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-color-deep));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.card:hover::before,
+.project-card:hover::before {
+  transform: scaleX(1);
+}
+
+.card:hover,
+.project-card:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--accent-color);
+  box-shadow: var(--hard-shadow);
+}
+
+.card:focus-within,
+.project-card:focus-within {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.card {
+  border-radius: var(--radius);
+  margin-bottom: var(--spacing-md);
+  width: 100%;
+  max-width: 800px; /* comfortable line length for standalone cards */
+  margin-inline: auto;
+}
+
+.card--clickable {
+  cursor: pointer;
+}
+
+.card > h2:first-child {
+  margin-top: 0;
+}
+
+/* Card titles read like markdown headings: "## Title" */
+.card h2::before {
+  content: "## ";
+  color: var(--muted-text-color);
+  font-weight: 400;
+}
+
+.card h2 > i {
+  display: none; /* the "##" replaces per-card icons */
+}
+
+/* Two-column card grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.cards-grid .card {
+  margin-bottom: 0; /* Remove individual card margins since grid handles spacing */
+  max-width: none; /* fill the grid cell, including full-width cards */
+}
+
+

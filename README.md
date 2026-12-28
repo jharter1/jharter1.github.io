@@ -10,7 +10,7 @@ Personal portfolio website for Jack Harter - DevOps and Linux Engineer. Visit th
 - **Jekyll Static Site Generator**: DRY architecture with reusable layouts and includes
 - **Dynamic Theme System**: Light/dark mode toggle with system preference detection
 - **Rotating Typewriter Effect**: Animated hero section showcasing multiple roles
-- **Geometric Background Animation**: Theme-aware particle network effect
+- **Pixel Art Hero**: Theme-aware homelab scene generated from an ASCII map
 - **Responsive Design**: Mobile-first layout optimized for all screen sizes
 - **Accessibility**: WCAG 2.1 AA compliant with keyboard navigation and screen reader support
 - **Custom 404 Page**: DevOps-themed terminal simulation
@@ -86,9 +86,13 @@ Automatically deletes merged feature branches to keep the repository clean.
 ├── _includes/           # Reusable components
 │   ├── header.html      # Site header with navigation
 │   ├── footer.html      # Site footer
-│   └── hero.html        # Hero section with typewriter
+│   ├── hero.html        # Hero section with typewriter
+│   └── pixel-art.svg    # Generated hero illustration (see scripts/)
+├── _sass/               # Style partials (tokens, header, hero, cards…)
+├── scripts/
+│   └── pixelart.py      # ASCII-map → SVG generator for the hero art
 ├── assets/              # Static resources
-│   ├── css/            # Stylesheets
+│   ├── css/            # styles.scss: imports the _sass partials
 │   ├── js/             # JavaScript files
 │   └── images/         # Images and icons
 ├── pages/              # Content pages
@@ -137,7 +141,6 @@ Before submitting a PR, verify:
 - [ ] Assets (CSS, JS, images) load properly
 - [ ] Responsive design works on mobile/desktop
 - [ ] Theme toggle functionality works
-- [ ] Background animation renders smoothly
 - [ ] Animation respects reduced-motion preference
 - [ ] Accessibility features intact
 
@@ -157,12 +160,12 @@ An engaging hero section that rotates through multiple professional titles:
 - Multiple phrases showcasing different roles
 - Accessible with proper ARIA labels
 
-### Geometric Background
-A mesmerizing particle network animation:
-- 120 particles with connecting lines
-- Theme-aware colors
-- Optimized performance with requestAnimationFrame
-- Respects `prefers-reduced-motion` accessibility setting
+### Pixel Art Hero
+A homelab desk scene drawn as an ASCII map in `scripts/pixelart.py`:
+- One character per pixel; a legend maps characters to CSS classes
+- Colors come from theme variables, so it adapts to light/dark mode
+- Blinking LEDs and coffee steam respect `prefers-reduced-motion`
+- Regenerate with `python3 scripts/pixelart.py > _includes/pixel-art.svg`
 
 ## 📝 License
 

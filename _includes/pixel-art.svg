@@ -1,0 +1,33 @@
+<svg class="pixel-art" viewBox="0 0 48 32" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-labelledby="pixel-art-title">
+<title id="pixel-art-title">Pixel art of Jack at a laptop next to a homelab server rack, with a cat on top and a mug of coffee</title>
+<path class="px-ct" d="M4 3h1v1h-1zM9 3h1v1h-1zM4 4h6v1h-6zM4 5h1v1h-1zM6 5h2v1h-2zM9 5h1v1h-1zM4 6h2v1h-2zM8 6h2v1h-2zM13 6h1v1h-1zM3 7h8v1h-8zM12 7h1v1h-1zM3 8h2v1h-2zM6 8h2v1h-2zM9 8h4v1h-4zM3 9h1v1h-1zM6 9h2v1h-2zM10 9h2v1h-2z"/>
+<path class="px-e" d="M5 5h1v1h-1zM8 5h1v1h-1z"/>
+<path class="px-cd" d="M6 6h2v1h-2zM5 8h1v1h-1zM8 8h1v1h-1zM4 9h2v1h-2zM8 9h2v1h-2z"/>
+<path class="px-h" d="M19 8h10v1h-10zM19 9h10v1h-10zM19 10h10v1h-10zM19 11h1v1h-1zM21 11h2v1h-2zM25 11h1v1h-1zM28 11h1v1h-1z"/>
+<path class="px-k" d="M2 10h11v1h-11zM2 11h1v1h-1zM12 11h1v1h-1zM2 12h1v1h-1zM12 12h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM12 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM2 14h1v1h-1zM12 14h1v1h-1zM2 15h1v1h-1zM12 15h1v1h-1zM2 16h1v1h-1zM12 16h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM12 17h1v1h-1zM2 18h1v1h-1zM12 18h1v1h-1zM15 18h18v1h-18zM2 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM32 19h1v1h-1zM2 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM32 20h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM32 21h1v1h-1zM36 21h5v1h-5zM2 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM32 22h1v1h-1zM36 22h1v1h-1zM40 22h2v1h-2zM2 23h1v1h-1zM12 23h1v1h-1zM15 23h1v1h-1zM32 23h1v1h-1zM36 23h1v1h-1zM40 23h1v1h-1zM42 23h1v1h-1zM2 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM32 24h1v1h-1zM36 24h1v1h-1zM40 24h2v1h-2zM2 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM12 25h1v1h-1zM15 25h18v1h-18zM36 25h5v1h-5zM2 26h1v1h-1zM12 26h1v1h-1zM2 27h1v1h-1zM12 27h1v1h-1zM2 28h1v1h-1zM12 28h1v1h-1zM2 29h1v1h-1zM12 29h1v1h-1zM2 30h1v1h-1zM12 30h1v1h-1zM2 31h11v1h-11z"/>
+<path class="px-rk" d="M3 11h9v1h-9zM3 12h1v1h-1zM11 12h1v1h-1zM3 13h1v1h-1zM11 13h1v1h-1zM3 14h1v1h-1zM11 14h1v1h-1zM3 15h9v1h-9zM3 16h1v1h-1zM11 16h1v1h-1zM3 17h1v1h-1zM11 17h1v1h-1zM3 18h1v1h-1zM11 18h1v1h-1zM3 19h9v1h-9zM3 20h1v1h-1zM11 20h1v1h-1zM3 21h1v1h-1zM11 21h1v1h-1zM3 22h1v1h-1zM11 22h1v1h-1zM3 23h9v1h-9zM3 24h1v1h-1zM11 24h1v1h-1zM3 25h1v1h-1zM11 25h1v1h-1zM3 26h1v1h-1zM11 26h1v1h-1zM3 27h9v1h-9zM3 28h1v1h-1zM11 28h1v1h-1zM3 29h1v1h-1zM11 29h1v1h-1zM3 30h9v1h-9z"/>
+<path class="px-s" d="M20 11h1v1h-1zM23 11h2v1h-2zM26 11h2v1h-2zM19 12h10v1h-10zM19 13h3v1h-3zM23 13h2v1h-2zM26 13h3v1h-3zM20 14h8v1h-8zM20 15h2v1h-2zM23 15h2v1h-2zM26 15h2v1h-2zM20 16h3v1h-3zM25 16h3v1h-3zM20 17h8v1h-8z"/>
+<path class="px-rp" d="M4 12h7v1h-7zM5 13h1v1h-1zM7 13h2v1h-2zM4 14h7v1h-7zM4 16h7v1h-7zM5 17h1v1h-1zM7 17h2v1h-2zM4 18h7v1h-7zM4 20h7v1h-7zM5 21h1v1h-1zM7 21h2v1h-2zM4 22h7v1h-7zM4 24h7v1h-7zM5 25h1v1h-1zM7 25h2v1h-2zM4 26h7v1h-7zM4 28h7v1h-7zM4 29h7v1h-7z"/>
+<path class="px-m" d="M22 15h1v1h-1zM25 15h1v1h-1zM23 16h2v1h-2z"/>
+<path class="px-l" d="M16 19h16v1h-16zM16 20h6v1h-6zM26 20h6v1h-6zM16 21h6v1h-6zM24 21h1v1h-1zM26 21h6v1h-6zM16 22h6v1h-6zM23 22h2v1h-2zM26 22h6v1h-6zM16 23h6v1h-6zM26 23h6v1h-6zM16 24h16v1h-16z"/>
+<path class="px-a" d="M22 20h4v1h-4zM22 21h1v1h-1zM25 21h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM22 23h4v1h-4z"/>
+<path class="px-t" d="M14 21h1v1h-1zM33 21h1v1h-1zM13 22h2v1h-2zM33 22h2v1h-2zM13 23h2v1h-2zM33 23h2v1h-2zM13 24h2v1h-2zM33 24h2v1h-2zM13 25h2v1h-2zM33 25h2v1h-2z"/>
+<path class="px-cf" d="M37 22h3v1h-3z"/>
+<path class="px-mg" d="M37 23h3v1h-3zM37 24h3v1h-3z"/>
+<path class="px-dk" d="M13 26h34v1h-34z"/>
+<path class="px-dd" d="M13 27h34v1h-34zM14 28h2v1h-2zM44 28h2v1h-2zM14 29h2v1h-2zM44 29h2v1h-2zM14 30h2v1h-2zM44 30h2v1h-2zM14 31h2v1h-2zM44 31h2v1h-2z"/>
+<rect class="px-g px-led px-led-1" x="9" y="13" width="1" height="1"/>
+<rect class="px-g px-led px-led-2" x="10" y="13" width="1" height="1"/>
+<rect class="px-st px-steam px-steam-1" x="38" y="15" width="1" height="1"/>
+<rect class="px-st px-steam px-steam-2" x="39" y="16" width="1" height="1"/>
+<rect class="px-g px-led px-led-3" x="9" y="17" width="1" height="1"/>
+<rect class="px-y px-led px-led-1" x="10" y="17" width="1" height="1"/>
+<rect class="px-st px-steam px-steam-3" x="38" y="17" width="1" height="1"/>
+<rect class="px-st px-steam px-steam-1" x="37" y="18" width="1" height="1"/>
+<rect class="px-st px-steam px-steam-2" x="38" y="19" width="1" height="1"/>
+<rect class="px-g px-led px-led-1" x="9" y="21" width="1" height="1"/>
+<rect class="px-g px-led px-led-2" x="10" y="21" width="1" height="1"/>
+<rect class="px-a2 px-cursor" x="23" y="21" width="1" height="1"/>
+<rect class="px-g px-led px-led-3" x="9" y="25" width="1" height="1"/>
+<rect class="px-y px-led px-led-2" x="10" y="25" width="1" height="1"/>
+</svg>
