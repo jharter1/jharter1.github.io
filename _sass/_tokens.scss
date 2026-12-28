@@ -1,0 +1,78 @@
+/* ===== Design tokens ===== */
+:root {
+  /* Palette (dark, default): cool charcoal + phosphor amber */
+  --background-color: #111317;
+  --text-color: #e6e8ec;
+  --muted-text-color: #9aa1ad;
+  --card-background-color: #181b21;
+  --border-color: #2a2f38;
+  --accent-color: #ffb000;
+  --accent-color-deep: #d98e00;
+  --accent-2: #5ee6a0;
+  --on-accent: #111317;
+  --grid-dot: rgba(230, 232, 236, 0.06);
+  /* Hover/active backgrounds. Neutral in dark mode: faint amber over charcoal reads brown. */
+  --tint: rgba(230, 232, 236, 0.04);
+  --tint-strong: rgba(230, 232, 236, 0.08);
+
+  /* Type */
+  --font-body: "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-pixel: "Silkscreen", var(--font-mono);
+  --radius: 4px;
+  --hard-shadow: 4px 4px 0 var(--accent-color);
+
+  /* Pixel art palette (classes come from scripts/pixelart.py) */
+  --px-k: #0b0c0f;   /* outline */
+  --px-rk: #363b45;  /* rack body */
+  --px-rp: #525966;  /* rack faceplate */
+  --px-ct: #e0833a;  /* cat */
+  --px-cd: #c4621f;  /* cat stripes */
+  --px-h: #2b2320;   /* hair */
+  --px-s: #f0c29a;   /* skin */
+  --px-m: #b4553a;   /* mouth */
+  --px-t: #2f6f8f;   /* shirt */
+  --px-l: #9aa0a8;   /* laptop */
+  --px-dk: #7d8590;  /* desk top */
+  --px-dd: #4b525c;  /* desk shadow + legs */
+  --px-cf: #2a1d14;  /* coffee */
+  --px-mg: #e8e6e1;  /* mug */
+  --px-st: #c9ccd2;  /* steam */
+
+  /* Spacing scale */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 40px;
+  --spacing-xxl: 48px;
+
+  /* Transition timings - promotes consistency and DRYness */
+  --transition-fast: 0.3s ease;
+  --transition-medium: 0.6s ease;
+  --transition-slow: 1s ease;
+
+  /* Theme icon colors */
+  --sun-color: #ffd700;
+  --moon-color: var(--text-color);
+
+}
+
+/* ===== Light Theme ===== */
+body.light-theme {
+  /* Palette: neutral paper + ink, cobalt accent */
+  --background-color: #f6f5f1;
+  --text-color: #1a1c20;
+  --muted-text-color: #5c5a55;
+  --card-background-color: #ffffff;
+  --border-color: #dcd9d0;
+  --accent-color: #2346c4;
+  --accent-color-deep: #1a3596;
+  --accent-2: #0f7a4f;
+  --on-accent: #ffffff;
+  --grid-dot: rgba(26, 28, 32, 0.08);
+  --tint: color-mix(in srgb, var(--accent-color) 6%, transparent);
+  --tint-strong: color-mix(in srgb, var(--accent-color) 12%, transparent);
+  --hard-shadow: 4px 4px 0 var(--text-color);
+  --px-st: #8b8f96;
+}

@@ -1,0 +1,247 @@
+/* ===== Header ===== */
+header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: color-mix(in srgb, var(--background-color) 85%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-color);
+  padding: 15px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all var(--transition-fast);
+  z-index: 100;
+}
+
+.logo {
+  margin-left: 20px;
+  transition: all var(--transition-fast);
+}
+
+.logo h1 {
+  font-family: var(--font-pixel);
+  white-space: nowrap;
+  font-weight: 400;
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+  color: var(--text-color);
+  margin: 0;
+  transition: all var(--transition-fast);
+}
+
+.logo h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo h1::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.9em;
+  margin-left: 0.15em;
+  vertical-align: -0.1em;
+  background: var(--accent-color);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Compact header state when scrolled */
+.header-scrolled {
+  padding: 8px 0;
+}
+
+.header-scrolled .logo {
+  margin-left: 15px;
+}
+
+.header-scrolled .logo h1 {
+  font-size: 0.85em;
+}
+
+.header-scrolled nav ul li {
+  margin: 0 10px;
+}
+
+.header-scrolled nav ul li a {
+  padding: 6px 10px;
+  font-size: 0.9em;
+}
+
+.header-scrolled .social-links {
+  gap: 10px;
+  margin-right: 12px;
+}
+
+.header-scrolled .social-links a {
+  width: 30px;
+  height: 30px;
+  font-size: 1.1rem;
+}
+
+.header-scrolled .theme-switcher {
+  margin-right: 15px;
+}
+
+.header-scrolled .theme-switcher .switch {
+  width: 50px;
+  height: 25px;
+}
+
+.header-scrolled .theme-switcher .slider {
+  border-radius: 25px;
+}
+
+.header-scrolled .theme-switcher .slider:before {
+  height: 17px;
+  width: 17px;
+  top: 2px;
+  left: 2px;
+  border-radius: 50%;
+}
+
+.header-scrolled .theme-switcher input:checked + .slider:before {
+  transform: translateX(23px);
+}
+
+/* ===== Navigation ===== */
+nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  margin: 0 15px;
+  transition: all var(--transition-fast);
+}
+
+nav ul li a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+nav ul li a:hover,
+nav ul li a:focus,
+nav ul li a.active {
+  color: var(--accent-color);
+  background-color: var(--tint-strong);
+  outline: none;
+}
+
+nav ul li a.active::before {
+  content: "> ";
+}
+
+nav ul li a:focus {
+  box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+/* ===== Social Media Links ===== */
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-right: 15px;
+  align-items: center;
+}
+
+.social-links a {
+  color: var(--text-color);
+  font-size: 1.3rem;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.social-links a:hover,
+.social-links a:focus {
+  color: var(--accent-color);
+  background-color: var(--tint-strong);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.social-links a:focus {
+  box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+/* Hamburger Menu Styles */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: auto;
+  margin-right: 20px;
+  z-index: 101;
+  transition: all 0.3s ease;
+}
+
+.hamburger span {
+  width: 100%;
+  height: 3px;
+  background-color: var(--text-color);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.hamburger:hover span,
+.hamburger:focus span {
+  background-color: var(--accent-color);
+}
+
+.hamburger:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+}
+
+/* Hamburger animation when active */
+.hamburger.active span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+
+
+/* Keep the menu button and theme switch from being squeezed out on small
+   screens; the social icons move to the footer instead. */
+.hamburger,
+.theme-switcher {
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  header .social-links {
+    display: none;
+  }
+}

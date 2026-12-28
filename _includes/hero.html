@@ -1,21 +1,29 @@
 {% if page.hero %}
+{% if page.layout == 'home' %}
+<section class="hero animated-hero hero--home" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="hero-prompt" aria-hidden="true">
+      <span class="prompt-user">jack@hartr</span>:<span class="prompt-path">~</span>$ whoami
+    </p>
+    <h2 class="hero-name">Jack Harter</h2>
+    <h1 id="hero-title"><span id="cursor" class="cursor">|</span></h1>
+    <p id="hero-subtitle" class="hero-content-hidden">
+      DevOps &amp; Linux engineer in Chicago. Welcome to my corner of the internet.
+    </p>
+    <a
+      href="{{ '/pages/about/' | relative_url }}"
+      id="hero-cta"
+      class="hero-cta hero-content-hidden"
+      >Learn more about me</a
+    >
+  </div>
+  <div class="hero-art">{% include pixel-art.svg %}</div>
+</section>
+{% else %}
 <section class="hero animated-hero" aria-labelledby="hero-title">
-  {% if page.layout == 'home' %}
-  <h2 class="hero-name">Jack Harter:</h2>
-  <h1 id="hero-title"><span id="cursor" class="cursor">|</span></h1>
-  <p id="hero-subtitle" class="hero-content-hidden">
-    Welcome to my corner of the internet
-  </p>
-  <a
-    href="{{ '/pages/about/' | relative_url }}"
-    id="hero-cta"
-    class="hero-cta hero-content-hidden"
-    >Learn more about me</a
-  >
-  {% else %}
   <h1 id="hero-title"></h1>
   <p id="hero-subtitle" class="hero-content-hidden"></p>
   <a href="#" id="hero-cta" class="hero-cta hero-content-hidden"></a>
-  {% endif %}
 </section>
+{% endif %}
 {% endif %}

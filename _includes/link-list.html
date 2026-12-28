@@ -1,0 +1,18 @@
+<div class="link-groups">
+  {% for group in site.data.links %}
+  <div class="link-group">
+    <h3 class="link-group-title">{{ group.group }}</h3>
+    <ul class="link-list">
+      {% for link in group.links %}
+      <li>
+        <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+          <i class="{{ link.icon }}" aria-hidden="true"></i>
+          <span>{{ link.title }}</span>
+          <i class="fas fa-arrow-up-right-from-square link-out" aria-hidden="true"></i>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</div>

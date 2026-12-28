@@ -1,0 +1,40 @@
+/* Pixel art colours (theme-aware) */
+.px-k { fill: var(--px-k); }
+.px-rk { fill: var(--px-rk); }
+.px-rp { fill: var(--px-rp); }
+.px-g, .px-e { fill: var(--accent-2); }
+.px-y, .px-a { fill: var(--accent-color); }
+.px-a2 { fill: var(--on-accent); }
+.px-ct { fill: var(--px-ct); }
+.px-cd { fill: var(--px-cd); }
+.px-h { fill: var(--px-h); }
+.px-s { fill: var(--px-s); }
+.px-m { fill: var(--px-m); }
+.px-t { fill: var(--px-t); }
+.px-l { fill: var(--px-l); }
+.px-dk { fill: var(--px-dk); }
+.px-dd { fill: var(--px-dd); }
+.px-cf { fill: var(--px-cf); }
+.px-mg { fill: var(--px-mg); }
+.px-st { fill: var(--px-st); }
+
+.px-led { animation: led-blink 2.4s steps(1) infinite; }
+.px-led-2 { animation-duration: 1.7s; animation-delay: -0.6s; }
+.px-led-3 { animation-duration: 3.1s; animation-delay: -1.3s; }
+.px-cursor { animation: blink 1s steps(1) infinite; }
+.px-steam { animation: steam 2.4s steps(4) infinite; }
+.px-steam-2 { animation-delay: -0.8s; }
+.px-steam-3 { animation-delay: -1.6s; }
+
+@keyframes led-blink {
+  0%, 70% { opacity: 1; }
+  71%, 100% { opacity: 0.15; }
+}
+
+@keyframes steam {
+  0% { opacity: 0; }
+  25%, 50% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+

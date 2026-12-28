@@ -1,0 +1,36 @@
+# Mirrors https://linktr.ee/jackharter (Linktree can't be iframed: it sends
+# X-Frame-Options: SAMEORIGIN). Update both places when a link changes.
+# icon: a Font Awesome class.
+
+- group: Connect
+  links:
+    - title: LinkedIn
+      url: https://www.linkedin.com/in/jwharter/
+      icon: fab fa-linkedin
+    - title: Bluesky
+      url: https://bsky.app/profile/jaxploitation.bsky.social
+      icon: fab fa-bluesky
+    - title: GitHub
+      url: https://github.com/jharter1
+      icon: fab fa-github
+
+- group: Writing
+  links:
+    - title: Hartr.net blog
+      url: https://blog.hartr.net
+      icon: fas fa-blog
+    - title: Medium
+      url: https://medium.com/@jack.harter.8
+      icon: fab fa-medium
+    - title: Pithy movie reviews
+      url: https://boxd.it/3fkIl
+      icon: fas fa-film
+
+- group: Community
+  links:
+    - title: "Podcast: Realities of Cloud Networking in AWS"
+      url: https://podcasts.apple.com/us/podcast/cloud-security-podcast/id1489678590?i=1000696847392
+      icon: fas fa-podcast
+    - title: Buy me a coffee
+      url: https://buymeacoffee.com/pbGgnHW
+      icon: fas fa-mug-hot

@@ -24,6 +24,7 @@ exclude:
   - .git/
   - .github/
   - README.md
+  - scripts/
 
 # GitHub Pages compatibility
 plugins:

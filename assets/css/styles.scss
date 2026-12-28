@@ -1,0 +1,23 @@
+---
+# Front matter tells Jekyll to compile this file. Styles live in _sass/.
+---
+
+// Order matters: later partials override earlier ones.
+@use "tokens";        // colours, fonts, spacing, light-theme overrides
+@use "base";          // body, main, headings, links
+@use "a11y";          // skip link, sr-only, reduced motion
+@use "animations";    // fade-ins, blink keyframes
+@use "header";        // header, nav, social links, hamburger
+@use "theme-switch";
+@use "hero";          // hero, typed headline, CTA
+@use "pixel-art";     // hero illustration colours + animation
+@use "cards";
+@use "links";         // link list (Linktree mirror), featured projects
+@use "footer";
+@use "responsive";    // site-wide breakpoints
+@use "projects";
+@use "about";         // timeline, education
+@use "skills";
+@use "activity-feed";
+@use "back-to-top";
+@use "easter-egg";

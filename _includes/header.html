@@ -1,6 +1,6 @@
 <header>
   <div class="logo">
-    <h1>j.hartr.net</h1>
+    <h1><a href="{{ '/' | relative_url }}">j.hartr.net</a></h1>
   </div>
   <button
     class="hamburger"
@@ -20,48 +20,7 @@
       {% endfor %}
     </ul>
   </nav>
-  <div class="social-links">
-    <a
-      href="https://github.com/{{ site.social.github }}"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Visit Jack's GitHub profile (opens in a new tab)"
-    >
-      <i class="fab fa-github" aria-hidden="true"></i>
-    </a>
-    <a
-      href="https://www.linkedin.com/in/{{ site.social.linkedin }}/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Visit Jack's LinkedIn profile (opens in a new tab)"
-    >
-      <i class="fab fa-linkedin" aria-hidden="true"></i>
-    </a>
-    <a
-      href="{{ site.social.blog }}"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Visit Jack's Blog (opens in a new tab)"
-    >
-      <i class="fas fa-blog" aria-hidden="true"></i>
-    </a>
-    <a
-      href="https://news.ycombinator.com/user?id={{ site.social.hackernews }}"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Visit Jack's Hacker News profile (opens in a new tab)"
-    >
-      <i class="fab fa-hacker-news" aria-hidden="true"></i>
-    </a>
-    <a
-      href="https://linktr.ee/{{ site.social.linktree }}"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Visit Jack's LinkTree page (opens in a new tab)"
-    >
-      <i class="fas fa-link" aria-hidden="true"></i>
-    </a>
-  </div>
+  {% include social-links.html %}
   <div class="theme-switcher">
     <label class="switch" for="theme-toggle">
       <span class="sr-only">Toggle between light and dark theme</span>
