@@ -118,6 +118,7 @@
   border-radius: 10px;
   transition: width 0.5s ease;
   position: relative;
+  overflow: hidden; /* keep the shimmer inside the filled part, not the empty track */
 }
 
 .skill-progress::after {
