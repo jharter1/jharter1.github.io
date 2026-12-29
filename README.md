@@ -90,7 +90,8 @@ Automatically deletes merged feature branches to keep the repository clean.
 │   └── pixel-art.svg    # Generated hero illustration (see scripts/)
 ├── _sass/               # Style partials (tokens, header, hero, cards…)
 ├── scripts/
-│   └── pixelart.py      # ASCII-map → SVG generator for the hero art
+│   ├── pixelart.py      # ASCII-map → SVG generator for the hero art
+│   └── smoke-test.sh    # Checks a deployed site (CSS compiled, pages load); runs after each deploy
 ├── assets/              # Static resources
 │   ├── css/            # styles.scss: imports the _sass partials
 │   ├── js/             # JavaScript files
