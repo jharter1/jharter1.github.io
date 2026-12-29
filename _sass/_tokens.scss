@@ -10,6 +10,7 @@
   --accent-color-deep: #d98e00;
   --accent-2: #5ee6a0;
   --on-accent: #111317;
+  --danger-color: #ff6b6b;
   --grid-dot: rgba(230, 232, 236, 0.06);
   /* Hover/active backgrounds. Neutral in dark mode: faint amber over charcoal reads brown. */
   --tint: rgba(230, 232, 236, 0.04);
@@ -70,6 +71,7 @@ body.light-theme {
   --accent-color-deep: #1a3596;
   --accent-2: #0f7a4f;
   --on-accent: #ffffff;
+  --danger-color: #c0392b;
   --grid-dot: rgba(26, 28, 32, 0.08);
   --tint: color-mix(in srgb, var(--accent-color) 6%, transparent);
   --tint-strong: color-mix(in srgb, var(--accent-color) 12%, transparent);

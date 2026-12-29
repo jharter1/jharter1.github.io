@@ -169,20 +169,15 @@
 }
 
 .activity-error {
-  background-color: rgba(255, 107, 107, 0.1);
-  border-left: 3px solid #ff6b6b;
+  background-color: color-mix(in srgb, var(--danger-color) 10%, transparent);
+  border-left: 3px solid var(--danger-color);
 }
 
 .activity-error i {
-  color: #ff6b6b;
+  color: var(--danger-color);
 }
 
 /* Light theme adjustments */
-.light-theme .filter-chip {
-  background-color: #f0f0f0;
-  border-color: #333;
-}
-
 .light-theme .filter-chip:hover,
 .light-theme .filter-chip.active {
   background-color: var(--accent-color);
