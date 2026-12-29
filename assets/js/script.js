@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
       titlePhrases: ["Jack Harter"],
       subtitle: "DevOps and Linux Engineer",
       ctaText: "Get in touch",
-      ctaHref: "/pages/contact/",
+      ctaHref: "/#connect-card",
       isHomePage: false,
     },
     Uses: {
@@ -156,14 +156,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
       titlePhrases: ["Resume"],
       subtitle: "My experience, skills, and certifications",
       ctaText: "Get in touch",
-      ctaHref: "/pages/contact/",
-      isHomePage: false,
-    },
-    Contact: {
-      titlePhrases: ["Contact Jack Harter"],
-      subtitle: "Happy to connect",
-      ctaText: "Learn about me",
-      ctaHref: "/pages/about/",
+      ctaHref: "/#connect-card",
       isHomePage: false,
     },
     Projects: {
@@ -496,50 +489,6 @@ document.addEventListener("DOMContentLoaded", (event) => {
 
   setTimeout(setupScrollAnimations, 100);
 
-  // ===== Dynamic Job Duration =====
-  document.querySelectorAll(".job-duration").forEach((el) => {
-    const [year, month] = el.dataset.start.split("-").map(Number);
-    const now = new Date();
-    let years = now.getFullYear() - year;
-    let months = now.getMonth() + 1 - month;
-    if (months < 0) {
-      years--;
-      months += 12;
-    }
-    const parts = [];
-    if (years > 0) parts.push(`${years} yr${years !== 1 ? "s" : ""}`);
-    if (months > 0) parts.push(`${months} mo${months !== 1 ? "s" : ""}`);
-    el.textContent = parts.join(" ") || "less than a month";
-  });
-
-  // ===== Timeline Expand/Collapse =====
-  const timelineHeaders = document.querySelectorAll(".timeline-header");
-
-  timelineHeaders.forEach((header) => {
-    header.addEventListener("click", function () {
-      const details = this.parentElement.querySelector(".timeline-details");
-      const toggle = this.querySelector(".timeline-toggle");
-
-      if (details && toggle) {
-        const isExpanded = details.classList.toggle("expanded");
-        toggle.classList.toggle("expanded");
-        this.setAttribute("aria-expanded", isExpanded.toString());
-      }
-    });
-
-    // Keyboard support
-    header.addEventListener("keypress", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        this.click();
-      }
-    });
-
-    header.setAttribute("tabindex", "0");
-    header.setAttribute("role", "button");
-    header.setAttribute("aria-expanded", "false");
-  });
-
   // ===== Case Study Toggle =====
   const caseStudyToggles = document.querySelectorAll(".case-study-toggle");
 
@@ -617,7 +566,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
       this.maxItems = options.maxItems || 10;
       this.cacheKey = "github_activity_cache";
       this.cacheDuration = options.cacheDuration || 3600000; // 1 hour default
-      this.containerId = options.containerId || "currently-card";
+      this.containerId = options.containerId || "activity-card";
       this.feedUrl = `https://api.github.com/users/${this.username}/events/public`;
     }
 
@@ -822,11 +771,9 @@ document.addEventListener("DOMContentLoaded", (event) => {
         return;
       }
 
-      // Update the Currently card to show feed
       const feedHTML = `
-                <h2>Currently</h2>
+                <h2>Recent activity</h2>
                 <div class="activity-feed-header">
-                    <p>Recent GitHub Activity</p>
                     <div class="activity-filters">
                         <button class="filter-chip active" data-filter="all">All</button>
                         <button class="filter-chip" data-filter="commit">Commits</button>
@@ -835,7 +782,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
                     </div>
                 </div>
                 <div class="activity-timeline">
-                    ${activities.map((activity) => this.renderActivityItem(activity)).join("")}
+                    ${activities.slice(0, this.maxItems).map((activity) => this.renderActivityItem(activity)).join("")}
                 </div>
                 <div class="activity-footer">
                     <a href="https://github.com/${this.username}" target="_blank" rel="noopener noreferrer">
@@ -976,8 +923,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
      */
     renderEmpty(container) {
       container.innerHTML = `
-                <h2>Currently</h2>
-                <p>Working on infrastructure automation and exploring new technologies in cloud-centric disciplines. Always learning and sharing knowledge through my <a href="https://blog.hartr.net">blog</a>.</p>
+                <h2>Recent activity</h2>
                 <p class="activity-status">
                     <i class="fab fa-github"></i> Check out my <a href="https://github.com/${this.username}" target="_blank" rel="noopener noreferrer">GitHub profile</a> for recent activity.
                 </p>
@@ -990,8 +936,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
      */
     renderError(container) {
       container.innerHTML = `
-                <h2>Currently</h2>
-                <p>Working on infrastructure automation and exploring new technologies in cloud-centric disciplines. Always learning and sharing knowledge through my <a href="https://blog.hartr.net">blog</a>.</p>
+                <h2>Recent activity</h2>
                 <p class="activity-status activity-error">
                     <i class="fas fa-exclamation-circle"></i> Unable to load recent activity. Visit my <a href="https://github.com/${this.username}" target="_blank" rel="noopener noreferrer">GitHub profile</a> to see what I've been up to.
                 </p>
@@ -1000,12 +945,12 @@ document.addEventListener("DOMContentLoaded", (event) => {
   }
 
   // Initialize activity feed on home page
-  if (document.getElementById("currently-card")) {
+  if (document.getElementById("activity-card")) {
     const activityFeed = new ActivityFeed({
       username: "jharter1",
-      maxItems: 8,
+      maxItems: 5, // keeps the card level with Let's Connect beside it
       cacheDuration: 3600000, // 1 hour
-      containerId: "currently-card",
+      containerId: "activity-card",
     });
 
     // Initialize after a short delay to not block initial page load

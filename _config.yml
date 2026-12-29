@@ -43,8 +43,6 @@ navigation:
     url: /pages/uses/
   - title: Resume
     url: /pages/resume/
-  - title: Contact
-    url: /pages/contact/
 
 # Social links
 social:

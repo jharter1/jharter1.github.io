@@ -83,3 +83,8 @@
 }
 
 
+
+// Links like /#connect-card land below the sticky header, not under it.
+.card {
+  scroll-margin-top: 5rem;
+}

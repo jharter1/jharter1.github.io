@@ -97,7 +97,7 @@ Automatically deletes merged feature branches to keep the repository clean.
 │   └── images/         # Images and icons
 ├── pages/              # Content pages
 │   ├── about.html      # About page
-│   ├── contact.html    # Contact page
+│   ├── contact.html    # Redirect to the home page's Let's Connect card
 │   ├── projects.html   # Projects showcase
 │   ├── resume.html     # Printable resume
 │   └── uses.html       # Setup / uses page
