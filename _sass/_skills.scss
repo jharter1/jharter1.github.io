@@ -216,3 +216,10 @@ body.light-theme .skill-bar {
 }
 
 
+
+// Skills listed without a bar (see `also` in _data/skills.yml)
+.skill-also {
+  margin: var(--spacing-sm) 0 0;
+  font-size: 0.9rem;
+  color: var(--muted-text-color, var(--text-color));
+}

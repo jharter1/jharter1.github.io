@@ -1,0 +1,88 @@
+# Skills, used by About (bars, with filter tabs) and Resume (plain lists).
+#
+#   id     filter-tab key (data-filter / data-category)
+#   tab    short label for the filter tab
+#   resume false = About only
+#   skills shown as bars on About: years is the label, level is the bar width (%)
+#   also   names without a bar: a line under the bars on About, and in the
+#          Resume list after the skills
+
+- id: infrastructure
+  title: Infrastructure & Cloud
+  tab: Infrastructure & Cloud
+  icon: fas fa-cloud
+  skills:
+    - { name: AWS, icon: fab fa-aws, years: 6+ years, level: 85 }
+    - { name: Azure, icon: fab fa-microsoft, years: 3+ years, level: 70 }
+    - { name: VMware, icon: fas fa-server, years: 3+ years, level: 70 }
+    - { name: Terraform, icon: fas fa-cube, years: 6+ years, level: 85 }
+  also: [GCP]
+
+- id: containers
+  title: Container Orchestration
+  tab: Containers
+  icon: fas fa-box
+  skills:
+    - { name: Kubernetes, icon: fas fa-cubes, years: 4+ years, level: 75 }
+    - { name: Docker, icon: fab fa-docker, years: 6+ years, level: 85 }
+    - { name: ArgoCD, icon: fas fa-rocket, years: 2+ years, level: 60 }
+    - { name: Helm, icon: fas fa-ship, years: 3+ years, level: 70 }
+    - { name: Podman, icon: fas fa-cubes, years: 1+ years, level: 50 }
+
+- id: programming
+  title: Programming & Scripting
+  tab: Programming
+  icon: fas fa-code
+  skills:
+    - { name: Python, icon: fab fa-python, years: 5+ years, level: 80 }
+    - { name: Bash, icon: fas fa-terminal, years: 10+ years, level: 95 }
+    - { name: Ruby, icon: fas fa-gem, years: 2+ years, level: 60 }
+    - { name: HCL, icon: fas fa-file-code, years: 4+ years, level: 75 }
+    - { name: PowerShell, icon: fab fa-microsoft, years: 4+ years, level: 75 }
+    - { name: YAML/JSON, icon: fas fa-file-code, years: 6+ years, level: 85 }
+
+- id: devops
+  title: DevOps Tools
+  tab: DevOps Tools
+  icon: fas fa-cogs
+  skills:
+    - { name: GitHub Actions, icon: fab fa-github, years: 4+ years, level: 75 }
+    - { name: Ansible, icon: fas fa-cog, years: 5+ years, level: 80 }
+    - { name: Packer, icon: fas fa-box-open, years: 3+ years, level: 70 }
+    - { name: Jenkins, icon: fab fa-jenkins, years: 3+ years, level: 70 }
+    - { name: Git, icon: fab fa-git-alt, years: 10+ years, level: 95 }
+
+- id: monitoring
+  title: Monitoring & Observability
+  tab: Monitoring
+  icon: fas fa-chart-line
+  skills:
+    - { name: Prometheus, icon: fas fa-fire, years: 4+ years, level: 75 }
+    - { name: Grafana, icon: fas fa-chart-bar, years: 4+ years, level: 75 }
+    - { name: Splunk, icon: fas fa-clipboard-check, years: 2+ years, level: 60 }
+  also: [Loki]
+
+- id: os-tools
+  title: Operating Systems & Tools
+  tab: OS & Tools
+  icon: fas fa-server
+  skills:
+    - { name: Linux (RHEL/Ubuntu/Debian), icon: fab fa-linux, years: 10+ years, level: 95 }
+    - { name: Windows Server, icon: fab fa-windows, years: 5+ years, level: 80 }
+    - { name: Vim/Tmux, icon: fas fa-terminal, years: 6+ years, level: 85 }
+    - { name: SQL/MySQL/PostgreSQL, icon: fas fa-database, years: 5+ years, level: 80 }
+    - { name: Vault (HashiCorp), icon: fas fa-shield-alt, years: 2+ years, level: 60 }
+    - { name: NGINX/Apache, icon: fas fa-network-wired, years: 2+ years, level: 60 }
+
+- id: soft-skills
+  title: Soft Skills
+  tab: Soft Skills
+  icon: fas fa-users
+  resume: false
+  skills:
+    - { name: Public Speaking, years: Professional, level: 80 }
+    - { name: Collaboration, years: Professional, level: 90 }
+    - { name: Spanish Proficiency, years: Expert, level: 95 }
+    - { name: German Proficiency, years: Intermediate, level: 65 }
+    - { name: Adaptability, years: Professional, level: 90 }
+    - { name: Incident Management, years: Professional, level: 85 }

@@ -110,7 +110,7 @@ navigation:
 
 ### Content Updates
 - **About**: Edit `pages/about.html` (front matter + content only)
-- **Contact**: Edit `pages/contact.html`
+- **Contact**: Edit the Let's Connect card in `index.html` and `_data/links.yml`
 - **Homepage**: Edit `index.html`
 - **Projects**: Edit `pages/projects.html` 
   - Add new project cards following existing structure

@@ -1,18 +1,20 @@
 ---
-layout: default
-title: Contact Information
-hero: true
+# Contact now lives on the home page's "Let's Connect" card. This stub keeps
+# old links to /pages/contact/ working.
+layout: null
 permalink: /pages/contact/
-description: "Get in touch with Jack Harter — DevOps Engineer based in Chicago."
+sitemap: false
 ---
-
-<div class="card fade-in-section card-hidden">
-  <h2>Email</h2>
-  <p>
-    Send me an email at <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-  </p>
-</div>
-<div class="card fade-in-section card-hidden">
-  <h2>Around the internet</h2>
-  {% include link-list.html %}
-</div>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Contact – j.hartr.net</title>
+    <link rel="canonical" href="{{ '/#connect-card' | absolute_url }}" />
+    <meta http-equiv="refresh" content="0; url={{ '/#connect-card' | relative_url }}" />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <p>Moved to <a href="{{ '/#connect-card' | relative_url }}">the home page</a>.</p>
+  </body>
+</html>

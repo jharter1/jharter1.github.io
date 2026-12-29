@@ -170,30 +170,11 @@ description: "Resume of Jack Harter — Senior DevOps Engineer with experience a
     <section class="resume-section">
       <h2>Technical Skills</h2>
       <div class="resume-skills-grid">
+        {%- for cat in site.data.skills %}{% if cat.resume != false %}
         <div>
-          <strong>Cloud &amp; IaC</strong><br />AWS &middot; Azure &middot; GCP
-          &middot; Terraform &middot; VMware
+          <strong>{{ cat.tab }}</strong><br />{{ cat.skills | map: "name" | join: " &middot; " }}{% if cat.also %} &middot; {{ cat.also | join: " &middot; " }}{% endif %}
         </div>
-        <div>
-          <strong>Containers</strong><br />Kubernetes &middot; Docker &middot;
-          ArgoCD &middot; Helm &middot; Nomad &middot; Podman
-        </div>
-        <div>
-          <strong>CI/CD &amp; DevOps</strong><br />GitHub Actions &middot;
-          Jenkins &middot; Ansible &middot; Packer &middot; Vagrant
-        </div>
-        <div>
-          <strong>Observability</strong><br />Prometheus &middot; Grafana
-          &middot; Loki &middot; Consul &middot; Splunk
-        </div>
-        <div>
-          <strong>Languages</strong><br />Bash &middot; Python &middot; HCL
-          &middot; PowerShell &middot; Ruby &middot; YAML
-        </div>
-        <div>
-          <strong>Systems</strong><br />Linux (RHEL/Ubuntu/Debian) &middot;
-          Windows Server &middot; Vim &middot; Tmux
-        </div>
+        {%- endif %}{% endfor %}
       </div>
     </section>
 
@@ -206,6 +187,24 @@ description: "Resume of Jack Harter — Senior DevOps Engineer with experience a
             <span class="resume-org">DePaul University</span>
           </div>
           <span class="resume-date">2009 – 2012</span>
+        </div>
+      </div>
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div>
+            <h3>Social Psychology</h3>
+            <span class="resume-org">Universidad Iberoamericana, Ciudad de México</span>
+          </div>
+          <span class="resume-date">2011</span>
+        </div>
+      </div>
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <div>
+            <h3>Associate of Arts, English</h3>
+            <span class="resume-org">University of Illinois Springfield</span>
+          </div>
+          <span class="resume-date">2007 – 2009</span>
         </div>
       </div>
       <div class="resume-certs">

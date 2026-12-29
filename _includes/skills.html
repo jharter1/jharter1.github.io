@@ -1,0 +1,31 @@
+<!-- Skill bars with filter tabs. Data: _data/skills.yml -->
+<div class="skills-filter">
+  <button class="filter-btn active" data-filter="all" aria-label="Show all skills">All</button>
+  {%- for cat in site.data.skills %}
+  <button class="filter-btn" data-filter="{{ cat.id }}" aria-label="Filter {{ cat.title }} skills">{{ cat.tab }}</button>
+  {%- endfor %}
+</div>
+
+<div class="skills-container">
+  {%- for cat in site.data.skills %}
+  <div class="skill-category" data-category="{{ cat.id }}">
+    <h3><i class="{{ cat.icon }}"></i> {{ cat.title }}</h3>
+    <div class="skills-grid">
+      {%- for skill in cat.skills %}
+      <div class="skill-item">
+        <div class="skill-header">
+          <span class="skill-name">{% if skill.icon %}<i class="{{ skill.icon }}"></i> {% endif %}{{ skill.name }}</span>
+          <span class="skill-years">{{ skill.years }}</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: {{ skill.level }}%" aria-label="{{ skill.name }} proficiency: {{ skill.level }}%"></div>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- if cat.also %}
+    <p class="skill-also">Also: {{ cat.also | join: " &middot; " }}</p>
+    {%- endif %}
+  </div>
+  {%- endfor %}
+</div>
