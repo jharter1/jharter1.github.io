@@ -69,6 +69,11 @@ description: "Resume of Jack Harter — Senior DevOps Engineer with experience a
           </div>
           <span class="resume-date">Jan 2023 – Present</span>
         </div>
+        <ul class="resume-bullets">
+          <li>Migrated 14,000 repositories from Bitbucket to GitHub.</li>
+          <li>Built a CI/CD pipeline that cut deployment time by 50%.</li>
+          <li>Delivered Kubernetes workloads on Azure through ArgoCD, with infrastructure defined in Terraform.</li>
+        </ul>
         <p class="resume-skills-line">
           <strong>Skills:</strong> Kubernetes &middot; ArgoCD &middot; Terraform
           &middot; GitHub Actions &middot; Azure &middot; Docker &middot;
@@ -84,6 +89,10 @@ description: "Resume of Jack Harter — Senior DevOps Engineer with experience a
           </div>
           <span class="resume-date">2021 – 2022</span>
         </div>
+        <ul class="resume-bullets">
+          <li>Added automated testing and deployment to Terraform projects with GitHub Actions.</li>
+          <li>Migrated and modernized infrastructure on Azure and Kubernetes, including DNS on AWS Route 53.</li>
+        </ul>
         <p class="resume-skills-line">
           <strong>Skills:</strong> Azure &middot; Kubernetes &middot; Terraform
           &middot; GitHub Actions &middot; AWS Route 53 &middot; Bash &middot;
@@ -99,6 +108,11 @@ description: "Resume of Jack Harter — Senior DevOps Engineer with experience a
           </div>
           <span class="resume-date">2019 – 2021</span>
         </div>
+        <ul class="resume-bullets">
+          <li>Built and ran infrastructure in AWS GovCloud to FedRAMP requirements, using Terraform, Helm and Kubernetes.</li>
+          <li>Automated CrowdStrike deployment across the server fleet.</li>
+          <li>Reduced server downtime by 30% through better monitoring and automation.</li>
+        </ul>
         <p class="resume-skills-line">
           <strong>Skills:</strong> Terraform &middot; AWS &middot; Linux
           &middot; Bash &middot; FedRAMP &middot; AWS GovCloud &middot; Helm
@@ -117,6 +131,10 @@ description: "Resume of Jack Harter — Senior DevOps Engineer with experience a
           </div>
           <span class="resume-date">2018 – 2019</span>
         </div>
+        <ul class="resume-bullets">
+          <li>Deployed HashiCorp Vault for secrets management, improving security and compliance.</li>
+          <li>Automated configuration with Ansible on AWS, and wrote the documentation for it.</li>
+        </ul>
         <p class="resume-skills-line">
           <strong>Skills:</strong> HashiCorp Vault &middot; Consul &middot;
           Ansible &middot; AWS &middot; Technical Writing
@@ -134,6 +152,10 @@ description: "Resume of Jack Harter — Senior DevOps Engineer with experience a
           </div>
           <span class="resume-date">2014 – 2017</span>
         </div>
+        <ul class="resume-bullets">
+          <li>Coordinated the help desk, supporting staff on Windows, macOS, iOS and Android.</li>
+          <li>Administered the office's Windows Server environment.</li>
+        </ul>
         <p class="resume-skills-line">
           <strong>Skills:</strong> System Administration &middot; Windows Server
           &middot; Technical Support &middot; Leadership
@@ -141,31 +163,6 @@ description: "Resume of Jack Harter — Senior DevOps Engineer with experience a
       </div>
     </section>
 
-    <section class="resume-section">
-      <h2>Key Achievements</h2>
-      <ul class="resume-achievements">
-        <li>
-          Implemented a CI/CD pipeline that reduced deployment time by 50%
-        </li>
-        <li>Migrated 14k repositories from Bitbucket to GitHub</li>
-        <li>
-          Reduced server downtime by 30% through improved monitoring and
-          automation
-        </li>
-        <li>
-          Deployed Vault for secrets management, improving security and
-          compliance
-        </li>
-        <li>
-          Automated CrowdStrike deployment for server security across enterprise
-          fleet
-        </li>
-        <li>
-          Implemented GitHub Actions for automated testing and deployment on
-          Terraform projects
-        </li>
-      </ul>
-    </section>
 
     <section class="resume-section">
       <h2>Technical Skills</h2>
@@ -326,10 +323,12 @@ description: "Resume of Jack Harter — Senior DevOps Engineer with experience a
     margin: 4px 0 0 0;
     opacity: 0.85;
   }
-  .resume-achievements {
-    padding-left: var(--spacing-md);
+  .resume-bullets {
+    margin: 6px 0 0;
+    padding-left: 1.2em;
+    list-style: disc;
     font-size: 0.9rem;
-    line-height: 1.7;
+    line-height: 1.6;
   }
   .resume-skills-grid {
     display: grid;
@@ -417,8 +416,15 @@ description: "Resume of Jack Harter — Senior DevOps Engineer with experience a
     a {
       text-decoration: none !important;
     }
-    .resume-section {
-      page-break-inside: avoid;
+    /* Keep each job (and each heading with what follows) together, but let
+       sections flow across pages so page 1 isn't left half empty. */
+    .resume-entry,
+    .resume-skills-grid,
+    .resume-certs {
+      break-inside: avoid;
+    }
+    .resume-section h2 {
+      break-after: avoid;
     }
   }
 </style>
