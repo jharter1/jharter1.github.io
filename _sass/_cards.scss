@@ -5,35 +5,22 @@
   border: 1px solid var(--border-color);
   padding: var(--spacing-md);
   box-sizing: border-box;
-  transition: all 0.3s ease;
+  transition:
+    opacity var(--transition-fast), // scroll fade-in
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
   position: relative;
   overflow: hidden;
 }
 
-.card::before,
-.project-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent-color), var(--accent-color-deep));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
-}
-
-.card:hover::before,
-.project-card:hover::before {
-  transform: scaleX(1);
-}
-
+// Hover: lift the card and drop a solid shadow the same color as the border,
+// offset by the same distance, so it reads as one tile (like .link-list a).
 .card:hover,
 .project-card:hover {
-  transform: translate(-2px, -2px);
+  transform: translate(-3px, -3px);
   border-color: var(--accent-color);
-  box-shadow: var(--hard-shadow);
+  box-shadow: 3px 3px 0 var(--accent-color);
 }
 
 .card:focus-within,
